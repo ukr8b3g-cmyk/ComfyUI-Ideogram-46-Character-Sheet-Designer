@@ -186,7 +186,7 @@ export function createDesignerUI({controller, v13 = false, imageNode = false, ve
   const id = `ig46sheet-reference13-${++sequence}`;
   const root = element('section', 'ig46sheet-designer ig46sheet-reference13'); root.dataset.instance = id; root.classList.toggle('ig46sheet-reference', reference); root.setAttribute('aria-label', reference ? 'Character Sheet Designer Reference' : 'Character Sheet Designer');
   root.classList.toggle('ig46sheet-multi-reference', multiReference);
-  const nodeVersion = 'v0.10.1';
+  const nodeVersion = 'v0.10.2';
   root.dataset.nodeVersion = nodeVersion;
   const variant = 'Ideogram 4.6';
   root.setAttribute('aria-label', [variant, 'Character Sheet Designer', nodeVersion].filter(Boolean).join(' '));

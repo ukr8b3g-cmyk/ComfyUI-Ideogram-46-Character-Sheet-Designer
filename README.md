@@ -8,12 +8,16 @@
 
 Turn one character image into a multi-view reference sheet in ComfyUI. Pick from 14 views, preview the layout and render a single image. You can also make a sheet of six facial expressions.
 
-[Download v0.10.1](https://github.com/ukr8b3g-cmyk/ComfyUI-Ideogram-46-Character-Sheet-Designer/releases/download/v0.10.1/ComfyUI-Ideogram-46-Character-Sheet-Designer-v0.10.1.zip) · [Example workflow](<example_workflows/Ideogram 4.6 Character Sheet Designer.json>) · [Generation times](#generation-times)
+[Download v0.10.2](https://github.com/ukr8b3g-cmyk/ComfyUI-Ideogram-46-Character-Sheet-Designer/releases/download/v0.10.2/ComfyUI-Ideogram-46-Character-Sheet-Designer-v0.10.2.zip) · [Standard · 12 steps](<example_workflows/Ideogram 4.6 Character Sheet Designer.json>) · [TurboTime LoRA · 8 steps](<example_workflows/Ideogram 4.6 Character Sheet Designer - TurboTime LoRA.json>) · [Generation times](#generation-times)
+
+### TurboTime LoRA (optional)
+
+Download [ideogram_4_turbotime_v1.safetensors](https://huggingface.co/ostris/ideogram_4_turbotime_lora/resolve/main/ideogram_4_turbotime_v1.safetensors?download=true) from [ostris](https://huggingface.co/ostris/ideogram_4_turbotime_lora) and save it in `ComfyUI/models/loras/ideogram/`. Open the TurboTime workflow and select the file in **Load LoRA (Model Only)**. The workflow uses **strength 1.0** and **8 steps**. A five-view sheet at 3168 × 1280 took about 36 seconds with the models already loaded. The standard workflow needs no LoRA.
 
 ### Install
 
 1. Use a ComfyUI build with **Ideogram4Scheduler** and the **ideogram4** CLIP type. Tested with ComfyUI 0.48.0. No other custom nodes or extra Python packages are required.
-2. Extract the [release ZIP](https://github.com/ukr8b3g-cmyk/ComfyUI-Ideogram-46-Character-Sheet-Designer/releases/download/v0.10.1/ComfyUI-Ideogram-46-Character-Sheet-Designer-v0.10.1.zip) into `ComfyUI/custom_nodes/`. Check that `ComfyUI-Ideogram-46-Character-Sheet-Designer/__init__.py` is directly inside that directory tree. For a Git install, run this in `ComfyUI/custom_nodes/` instead.
+2. Extract the [release ZIP](https://github.com/ukr8b3g-cmyk/ComfyUI-Ideogram-46-Character-Sheet-Designer/releases/download/v0.10.2/ComfyUI-Ideogram-46-Character-Sheet-Designer-v0.10.2.zip) into `ComfyUI/custom_nodes/`. Check that `ComfyUI-Ideogram-46-Character-Sheet-Designer/__init__.py` is directly inside that directory tree. For a Git install, run this in `ComfyUI/custom_nodes/` instead.
 
 ```sh
 git clone https://github.com/ukr8b3g-cmyk/ComfyUI-Ideogram-46-Character-Sheet-Designer.git
@@ -27,12 +31,12 @@ git clone https://github.com/ukr8b3g-cmyk/ComfyUI-Ideogram-46-Character-Sheet-De
 | Load CLIP · `ideogram4` | `qwen3vl_8b_int8_convrot.safetensors` | `models/text_encoders/` |
 | Load VAE | `flux2-vae.safetensors` | `models/vae/` |
 
-4. Restart ComfyUI and refresh the browser. Drag the [example workflow](<example_workflows/Ideogram 4.6 Character Sheet Designer.json>) onto the canvas. To build your own graph, search for **Ideogram 4.6 Character Sheet Designer** under **image → Ideogram 4.6**.
+4. Restart ComfyUI and refresh the browser. Drag either JSON from `example_workflows/` onto the canvas. To build your own graph, search for **Ideogram 4.6 Character Sheet Designer** under **image → Ideogram 4.6**.
 
 ### Make your first sheet
 
 1. In **Load Image**, replace the placeholder with a clear front view of one character. Connect it to `character_image`. The three optional reference inputs can supply other angles or details.
-2. Start with **Standard · 5 views**, **Auto**, **Instruction JSON** and **12 steps**. The header shows the planned passes and whether the layout image will be sent to the model. The preview stays visible either way.
+2. Start with **Standard · 5 views**, **Auto** and **Instruction JSON**. Keep **12 steps** for the standard workflow or **8 steps** for TurboTime. The header shows the planned passes and whether the layout image will be sent to the model. The preview stays visible either way.
 3. Run the workflow. The example saves a PNG. The node also returns the generated prompt, sheet width and height.
 
 ### Full-body views and asymmetry
@@ -77,16 +81,20 @@ See [LICENSE](LICENSE) and [NOTICE](NOTICE.md) for the code and artwork. Review 
 
 ## 日本語
 
-[English](#english) · [v0.10.1 をダウンロード](https://github.com/ukr8b3g-cmyk/ComfyUI-Ideogram-46-Character-Sheet-Designer/releases/download/v0.10.1/ComfyUI-Ideogram-46-Character-Sheet-Designer-v0.10.1.zip) · [サンプルワークフロー](<example_workflows/Ideogram 4.6 Character Sheet Designer.json>) · [生成時間](#生成時間)
+[English](#english) · [v0.10.2 をダウンロード](https://github.com/ukr8b3g-cmyk/ComfyUI-Ideogram-46-Character-Sheet-Designer/releases/download/v0.10.2/ComfyUI-Ideogram-46-Character-Sheet-Designer-v0.10.2.zip) · [標準版・12ステップ](<example_workflows/Ideogram 4.6 Character Sheet Designer.json>) · [TurboTime LoRA版・8ステップ](<example_workflows/Ideogram 4.6 Character Sheet Designer - TurboTime LoRA.json>) · [生成時間](#生成時間)
 
 ![全身四面図を選択した日本語版の画面。ビュー選択、解像度設定、配置プレビューの全体](docs/interface-ja.png)
 
 キャラクター画像を1枚読み込み、14種類のビューから必要な向きを選ぶと、ComfyUIで1枚の設定画にまとめられます。正面の表情を6種類並べた表情集も作れます。
 
+### TurboTime LoRA版を使う場合
+
+[ostrisさんの配布ページ](https://huggingface.co/ostris/ideogram_4_turbotime_lora)から [ideogram_4_turbotime_v1.safetensors](https://huggingface.co/ostris/ideogram_4_turbotime_lora/resolve/main/ideogram_4_turbotime_v1.safetensors?download=true) をダウンロードし、`ComfyUI/models/loras/ideogram/` に保存します。TurboTime版を開き、**Load LoRA (Model Only)** でこのファイルを選びます。初期設定は**強度1.0、8ステップ**です。モデル読み込み後の実測では、3168 × 1280の5ビューで約36秒でした。標準版ではLoRAは不要です。
+
 ### インストール
 
 1. **Ideogram4Scheduler** と、CLIPの種類 **ideogram4** が使えるComfyUIを用意します。動作確認にはComfyUI 0.48.0を使いました。他のカスタムノードや追加のPythonパッケージは不要です。
-2. [配布ZIP](https://github.com/ukr8b3g-cmyk/ComfyUI-Ideogram-46-Character-Sheet-Designer/releases/download/v0.10.1/ComfyUI-Ideogram-46-Character-Sheet-Designer-v0.10.1.zip)を `ComfyUI/custom_nodes/` に展開します。`custom_nodes/ComfyUI-Ideogram-46-Character-Sheet-Designer/__init__.py` の位置にファイルがあれば準備完了です。Gitで導入する場合は `ComfyUI/custom_nodes/` で次のコマンドを実行します。
+2. [配布ZIP](https://github.com/ukr8b3g-cmyk/ComfyUI-Ideogram-46-Character-Sheet-Designer/releases/download/v0.10.2/ComfyUI-Ideogram-46-Character-Sheet-Designer-v0.10.2.zip)を `ComfyUI/custom_nodes/` に展開します。`custom_nodes/ComfyUI-Ideogram-46-Character-Sheet-Designer/__init__.py` の位置にファイルがあれば準備完了です。Gitで導入する場合は `ComfyUI/custom_nodes/` で次のコマンドを実行します。
 
 ```sh
 git clone https://github.com/ukr8b3g-cmyk/ComfyUI-Ideogram-46-Character-Sheet-Designer.git
@@ -100,12 +108,12 @@ git clone https://github.com/ukr8b3g-cmyk/ComfyUI-Ideogram-46-Character-Sheet-De
 | Load CLIP · `ideogram4` | `qwen3vl_8b_int8_convrot.safetensors` | `models/text_encoders/` |
 | Load VAE | `flux2-vae.safetensors` | `models/vae/` |
 
-4. ComfyUIを再起動してブラウザーを再読み込みし、[サンプルワークフロー](<example_workflows/Ideogram 4.6 Character Sheet Designer.json>)をキャンバスにドロップします。自分で組む場合は **image → Ideogram 4.6** から **Ideogram 4.6 Character Sheet Designer** を追加します。
+4. ComfyUIを再起動してブラウザーを再読み込みし、`example_workflows/` 内の使いたい方のJSONをキャンバスにドロップします。自分で組む場合は **image → Ideogram 4.6** から **Ideogram 4.6 Character Sheet Designer** を追加します。
 
 ### 最初の1枚を作る
 
 1. 「画像を読み込む」で、キャラクター1体が正面を向いた鮮明な画像を選び、「キャラクター画像」に接続します。別角度や細部を補う参照画像を、さらに3枚まで追加できます。
-2. まずは **標準5ビュー・生成方式 Auto・Instruction JSON・12ステップ** で試します。画面上部に生成回数と配置画像の有無が表示されます。配置画像を使わない場合もプレビューで構図を確認できます。
+2. まずは **標準5ビュー・生成方式 Auto・Instruction JSON** で試します。標準版は**12ステップ**、TurboTime版は**8ステップ**です。画面上部に生成回数と配置画像の有無が表示されます。配置画像を使わない場合もプレビューで構図を確認できます。
 3. 実行するとサンプルではPNGが保存されます。ノードからは画像に加えて、生成に使ったプロンプトと画像の幅・高さも取り出せます。
 
 ### 全身の向きと左右差
